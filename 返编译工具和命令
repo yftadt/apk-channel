@@ -1,0 +1,23 @@
+//apktool(2.5.0)下载：https://bitbucket.org/iBotPeaches/apktool/downloads
+
+
+
+apk打包：（在有apktool.bat 和 apktool.jar 的目录下，没有就去下载，解包 -r(不要解码资源) 很重要，不加的话，回编译失败，参考错误1）
+（解包）apktool  -r d D:\apk\test1\test.apk -o D:\apk\test1\untest3
+（打包）apktool b D:\apk\test1\untest3 -o D:\apk\test1\no_sign3.apk
+
+
+（解包）java -jar apktool.jar -r d D:\apk\test1\test.apk -o D:\apk\test1\untest2
+（打包）java -jar apktool.jar b D:\apk\test1\untest2 -o D:\apk\test1\no_sign.apk
+查看签名信息：
+keytool -list -v -keystore E:\dayi123.keysotre
+
+查看apk签名：
+E:\android_studio_installer\sdk\build-tools\29.0.3
+apksigner verify -v F:\apk_fby\fanby\apktool2.0\app\siyu_2.0.9.apk
+
+apk v1+v2签名：
+E:\android_studio_installer\sdk\build-tools\29.0.3
+// apksigner sign --ks (签名地址) --ks-key-alias (别名) --out (签名后的apk地址) (待签名apk地址)
+apksigner sign --ks F:\apk_fby\fanby\apktool2.0\app\lbsp.keykjsh --ks-key-alias lbsp.keydhjashj --out F:\apk_fby\fanby\apktool2.0\app\siyu_sign.apk F:\apk_fby\fanby\apktool2.0\app\siyu.apk
+

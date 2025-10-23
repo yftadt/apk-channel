@@ -1,0 +1,48 @@
+1.Exception in thread "main" brut.androlib.exceptions.AndrolibException: brut.common.BrutException:
+   could not exec (exit code = 1): [
+   C:\Users\ADMINI~1\AppData\Local\Temp\brut_util_Jar_107691498699295261025034618970675294773.tmp, link, -o,
+   C:\Users\ADMINI~1\AppData\Local\Temp\APKTOOL16412816572789442626.tmp,
+    --allow-reserved-package-id, --package-id, 127, --min-sdk-version, 26, --target-sdk-version, 28, --version-code, 310,
+     --version-name, 3.1.0, --no-auto-version, --no-version-vectors, --no-version-transitions,
+      --no-resource-deduping, --no-compile-sdk-metadata, --warn-manifest-validation,
+      -I, C:\Users\Administrator\AppData\Local\apktool\framework\1.apk, --manifest,
+      D:\apk\test1\untest\AndroidManifest.xml,
+      D:\apk\test1\untest\build\resources.zip]
+          at brut.androlib.AaptInvoker.invoke(SourceFile:0)
+          at brut.androlib.ApkBuilder.buildResources(SourceFile:0)
+          at brut.androlib.ApkBuilder.build(SourceFile:0)
+          at brut.apktool.Main.main(SourceFile:0)
+  Caused by: brut.common.BrutException: could not exec (exit code = 1): [C:\Users\ADMINI~1\AppData\Local\Temp\brut_util_Jar_107691498699295261025034618970675294773.tmp, link, -o, C:\Users\ADMINI~1\AppData\Local\Temp\APKTOOL16412816572789442626.tmp, --allow-reserved-package-id, --package-id, 127, --min-sdk-version, 26, --target-sdk-version, 28, --version-code, 310, --version-name, 3.1.0, --no-auto-version, --no-version-vectors, --no-version-transitions, --no-resource-deduping, --no-compile-sdk-metadata, --warn-manifest-validation, -I, C:\Users\Administrator\AppData\Local\apktool\framework\1.apk, --manifest, D:\apk\test1\untest\AndroidManifest.xml, D:\apk\test1\untest\build\resources.zip]
+          at brut.util.OS.exec(SourceFile)
+          ... 4 more
+
+
+  解决：-r 表示不要解码资源，可能与目标不一致，可先使用2方案试试
+  反编译使用（解包）：java -jar apktool.jar -r d D:\apk\test1\test.apk -o D:\apk\test1\untest2
+  回编译使用（打包）：java -jar apktool.jar b D:\apk\test1\untest2 -o D:\apk\test1\no_sign.apk
+
+ 2.error: No resource identifier found for attribute 'keyboardNavigationCluster' in package 'android'
+
+
+ 解决：要删除1.apk（手动去删除1.apk是不生效的，一定要用命令）
+ 解析：
+ 框架目录中有多个框架文件，%UserProfile%\AppData\Local\apktool
+ empty-framework-dir：这是Apktool的一个命令行参数，用于清空Apktool内部存储的framework目录。
+ Framework目录包含了Android系统的框架资源，这些资源在反编译和重新编译APK时可能会被用到。
+ 在某些情况下，如果Apktool使用的framework资源与APK中的资源不兼容，或者framework资源损坏，
+ 就可能会导致反编译或重新编译失败。使用empty-framework-dir参数可以强制Apktool清空这些资源，
+ 从而解决兼容性问题或修复损坏的资源
+
+ 1）：将apktool升级到最新版；
+ 2）：通过cmd命令行执行以下命令（需要进入到apktook所在的目录下运行此命令）：java -jar apktool.jar empty-framework-dir
+
+
+
+
+
+
+
+
+
+
+
