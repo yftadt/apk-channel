@@ -59,6 +59,8 @@ public class ApkManager {
     public static String filePath = new File("").getAbsolutePath() + "\\lib";
 
     /**
+     * 解压（反编译）
+     *
      * @param apkPath   apk路径
      * @param unApkFile apk解压路径
      * @return
@@ -182,6 +184,7 @@ public class ApkManager {
 
     /**
      * 要使用 java 1.8 的jre 作为cmd运行环境  可得到 md5 信息，其它的jdk版本貌似不行
+     *
      * @param keys 签名文件相关[签名文件，签名密码]
      * @return
      */
@@ -267,7 +270,7 @@ public class ApkManager {
             reader = new BufferedReader(new InputStreamReader(in));
             String temp = null;
             while ((temp = reader.readLine()) != null) {
-                System.out.println("cmd输出===>"+temp);
+                System.out.println("cmd输出===>" + temp);
                 if (dataKeys == null || dataKeys.size() == 0) {
                     continue;
                 }
@@ -280,7 +283,7 @@ public class ApkManager {
                     if (temp.contains(key)) {
                         j = i;
                         dataKeys.remove(j);
-                        System.out.println("dataKeys匹配到===>"+temp);
+                        System.out.println("dataKeys匹配到===>" + temp);
                         break;
                     }
                 }
